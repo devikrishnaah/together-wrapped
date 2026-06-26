@@ -1,0 +1,751 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Together Wrapped - Wrapped with love, made for two</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #FFF9F0 0%, #FFD6E7 50%, #E6D7FF 100%);
+            min-height: 100vh;
+            overflow-x: hidden;
+            position: relative;
+        }
+        
+        .floating-heart {
+            position: fixed;
+            color: rgba(255, 182, 193, 0.3);
+            font-size: 20px;
+            animation: float 6s ease-in-out infinite;
+            pointer-events: none;
+            z-index: 1;
+        }
+        
+        @keyframes float {
+            0%, 100% { transform: translateY(0) rotate(0deg); opacity: 0; }
+            50% { opacity: 0.6; }
+            100% { transform: translateY(-100vh) rotate(360deg); opacity: 0; }
+        }
+        
+        .section { display: none; min-height: 100vh; position: relative; z-index: 2; }
+        .section.active { display: block; }
+        
+        .glass {
+            background: rgba(255, 255, 255, 0.25);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            box-shadow: 0 8px 32px rgba(31, 38, 135, 0.1);
+        }
+        
+        /* Front Page */
+        #front {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 20px;
+        }
+        
+        .front-content h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 4rem;
+            color: #8B5A8C;
+            margin-bottom: 20px;
+            text-shadow: 0 4px 10px rgba(139, 90, 140, 0.2);
+        }
+        
+        .tagline {
+            font-size: 1.3rem;
+            color: #A076A6;
+            margin-bottom: 40px;
+            font-weight: 300;
+        }
+        
+        .btn {
+            background: linear-gradient(135deg, #FF9ECD 0%, #C9A8FF 100%);
+            color: white;
+            border: none;
+            padding: 16px 40px;
+            font-size: 1.1rem;
+            border-radius: 50px;
+            cursor: pointer;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(201, 168, 255, 0.4);
+        }
+        
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(201, 168, 255, 0.6);
+        }
+        
+        /* Login Page */
+        #login {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+        
+        .login-card {
+            padding: 50px 40px;
+            max-width: 450px;
+            width: 100%;
+            text-align: center;
+        }
+        
+        .login-card h2 {
+            font-family: 'Playfair Display', serif;
+            color: #8B5A8C;
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+        }
+        
+        .login-subtitle {
+            color: #A076A6;
+            margin-bottom: 30px;
+            font-size: 1rem;
+        }
+        
+        .input-group {
+            margin-bottom: 20px;
+            text-align: left;
+        }
+        
+        .input-group label {
+            display: block;
+            color: #8B5A8C;
+            margin-bottom: 8px;
+            font-weight: 500;
+            font-size: 0.9rem;
+        }
+        
+        .input-group input, .input-group select, .input-group textarea {
+            width: 100%;
+            padding: 14px 18px;
+            border: 2px solid rgba(201, 168, 255, 0.3);
+            border-radius: 12px;
+            font-size: 1rem;
+            font-family: 'Poppins', sans-serif;
+            background: rgba(255, 255, 255, 0.7);
+            transition: all 0.3s ease;
+        }
+        
+        .input-group input:focus, .input-group select:focus, .input-group textarea:focus {
+            outline: none;
+            border-color: #C9A8FF;
+            background: white;
+        }
+        
+        /* Dashboard */
+        #dashboard { padding: 20px; }
+        
+        .nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 30px;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+        
+        .nav-brand h2 {
+            font-family: 'Playfair Display', serif;
+            color: #8B5A8C;
+            font-size: 1.8rem;
+        }
+        
+        .nav-brand p {
+            color: #A076A6;
+            font-size: 0.85rem;
+        }
+        
+        .nav-links {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+        
+        .nav-link {
+            padding: 10px 20px;
+            background: rgba(255, 255, 255, 0.5);
+            border: none;
+            border-radius: 25px;
+            color: #8B5A8C;
+            cursor: pointer;
+            font-weight: 500;
+            transition: all 0.3s ease;
+        }
+        
+        .nav-link.active, .nav-link:hover {
+            background: linear-gradient(135deg, #FF9ECD 0%, #C9A8FF 100%);
+            color: white;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+            margin-bottom: 30px;
+        }
+        
+        .card {
+            padding: 25px;
+        }
+        
+        .card h3 {
+            font-family: 'Playfair Display', serif;
+            color: #8B5A8C;
+            margin-bottom: 15px;
+            font-size: 1.4rem;
+        }
+        
+        .empty-state {
+            text-align: center;
+            padding: 40px 20px;
+            color: #A076A6;
+        }
+        
+        .empty-state .icon {
+            font-size: 3rem;
+            margin-bottom: 15px;
+            opacity: 0.5;
+        }
+        
+        .tab-buttons {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+        }
+        
+        .tab-btn {
+            padding: 10px 20px;
+            background: rgba(255, 255, 255, 0.5);
+            border: 2px solid transparent;
+            border-radius: 20px;
+            color: #8B5A8C;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .tab-btn.active {
+            background: white;
+            border-color: #C9A8FF;
+        }
+        
+        .dream-card {
+            background: white;
+            padding: 20px;
+            border-radius: 15px;
+            margin-bottom: 15px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .dream-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(201, 168, 255, 0.3);
+        }
+        
+        .dream-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: start;
+            margin-bottom: 10px;
+        }
+        
+        .dream-title {
+            font-weight: 600;
+            color: #8B5A8C;
+            font-size: 1.1rem;
+        }
+        
+        .badge {
+            padding: 4px 12px;
+            border-radius: 12px;
+            font-size: 0.75rem;
+            font-weight: 500;
+        }
+        
+        .badge.you { background: #FFE5F1; color: #D65A9E; }
+        .badge.partner { background: #EDE5FF; color: #8B5A8C; }
+        
+        .dream-price {
+            color: #A076A6;
+            font-weight: 600;
+            margin: 10px 0;
+        }
+        
+        .dream-note {
+            font-family: 'Playfair Display', serif;
+            font-style: italic;
+            color: #8B5A8C;
+            font-size: 0.95rem;
+            margin-top: 10px;
+        }
+        
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.5);
+            backdrop-filter: blur(5px);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+        
+        .modal.active { display: flex; }
+        
+        .modal-content {
+            max-width: 500px;
+            width: 100%;
+            max-height: 90vh;
+            overflow-y: auto;
+            padding: 30px;
+        }
+        
+        .close-modal {
+            float: right;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: #A076A6;
+        }
+        
+        .toggle {
+            display: flex;
+            background: rgba(201, 168, 255, 0.2);
+            border-radius: 25px;
+            padding: 4px;
+            margin-bottom: 20px;
+        }
+        
+        .toggle button {
+            flex: 1;
+            padding: 10px;
+            border: none;
+            background: transparent;
+            border-radius: 20px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            color: #8B5A8C;
+        }
+        
+        .toggle button.active {
+            background: white;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+        
+        @media (max-width: 768px) {
+            .front-content h1 { font-size: 2.5rem; }
+            .nav { flex-direction: column; }
+            .grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+    <!-- Floating Hearts -->
+    <div class="floating-heart" style="left: 10%; animation-delay: 0s;">❤</div>
+    <div class="floating-heart" style="left: 20%; animation-delay: 1s;">💕</div>
+    <div class="floating-heart" style="left: 35%; animation-delay: 2s;">❤</div>
+    <div class="floating-heart" style="left: 50%; animation-delay: 3s;">💖</div>
+    <div class="floating-heart" style="left: 65%; animation-delay: 4s;">❤</div>
+    <div class="floating-heart" style="left: 80%; animation-delay: 5s;">💕</div>
+    <div class="floating-heart" style="left: 90%; animation-delay: 2.5s;">💖</div>
+
+    <!-- Front Page -->
+    <section id="front" class="section active">
+        <div class="front-content glass" style="padding: 60px 40px;">
+            <h1>Together Wrapped</h1>
+            <p class="tagline">Wrapped with love, made for two. ❤✨</p>
+            <button class="btn" onclick="showSection('login')">Enter Our Space</button>
+        </div>
+    </section>
+
+    <!-- Login Page -->
+    <section id="login" class="section">
+        <div class="login-card glass">
+            <h2>Welcome Back</h2>
+            <p class="login-subtitle">One account, two hearts</p>
+            <form onsubmit="login(event)">
+                <div class="input-group">
+                    <label>Couple Email</label>
+                    <input type="email" id="email" placeholder="youandme@love.com" required>
+                </div>
+                <div class="input-group">
+                    <label>Password</label>
+                    <input type="password" id="password" placeholder="••••••••" required>
+                </div>
+                <div class="input-group">
+                    <label>Our Secret Name</label>
+                    <input type="text" id="secretName" placeholder="What do you call each other?" required>
+                </div>
+                <button type="submit" class="btn" style="width: 100%; margin-top: 10px;">Login to Our Space</button>
+                <button type="button" class="btn" style="width: 100%; margin-top: 10px; background: rgba(255,255,255,0.5); color: #8B5A8C;" onclick="createAccount()">Create Our Space</button>
+            </form>
+        </div>
+    </section>
+
+    <!-- Dashboard -->
+    <section id="dashboard" class="section">
+        <nav class="nav glass">
+            <div class="nav-brand">
+                <h2>Together Wrapped</h2>
+                <p id="navTagline">Wrapped with love, made for two. ❤✨</p>
+            </div>
+            <div class="nav-links">
+                <button class="nav-link active" onclick="showDashboardTab('dashboard')">Dashboard</button>
+                <button class="nav-link" onclick="showDashboardTab('purchased')">Purchased Gifts</button>
+                <button class="nav-link" onclick="showDashboardTab('moments')">Wrapped Moments</button>
+                <button class="nav-link" onclick="logout()">Logout</button>
+            </div>
+        </nav>
+
+        <div class="container">
+            <!-- Dashboard Tab -->
+            <div id="dashboardTab" class="dashboard-tab">
+                <div class="grid">
+                    <div class="card glass">
+                        <h3>Today's Hint 💡</h3>
+                        <div id="todaysHint" class="empty-state">
+                            <div class="icon">🎁</div>
+                            <p>Add dreams to see hints here</p>
+                        </div>
+                    </div>
+                    
+                    <div class="card glass">
+                        <h3>Occasion Engine 📅</h3>
+                        <div id="occasionWidget" class="empty-state">
+                            <div class="icon">🎂</div>
+                            <p>Add important dates to track countdowns</p>
+                        </div>
+                    </div>
+                    
+                    <div class="card glass">
+                        <h3>Dream Budget 💰</h3>
+                        <div class="input-group">
+                            <label>Monthly Surprise Fund</label>
+                            <input type="number" id="budgetAmount" placeholder="₹5000" onchange="updateBudget()">
+                        </div>
+                        <div id="budgetBreakdown" class="empty-state" style="padding: 20px;">
+                            <p>Set a budget to sort dreams</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card glass">
+                    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; flex-wrap: wrap; gap: 15px;">
+                        <h3>Dream Board</h3>
+                        <button class="btn" onclick="openAddDreamModal()">+ Add Dream</button>
+                    </div>
+                    
+                    <div class="tab-buttons">
+                        <button class="tab-btn active" onclick="filterDreams('all')">All Dreams</button>
+                        <button class="tab-btn" onclick="filterDreams('mine')">My Dreams</button>
+                        <button class="tab-btn" onclick="filterDreams('theirs')">Their Dreams</button>
+                    </div>
+                    
+                    <div id="dreamsList">
+                        <div class="empty-state">
+                            <div class="icon">✨</div>
+                            <h4>Your dream board is waiting ❤</h4>
+                            <p>Add your first gift to begin</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Purchased Gifts Tab -->
+            <div id="purchasedTab" class="dashboard-tab" style="display: none;">
+                <div class="card glass">
+                    <h3>Purchased Gifts 📦</h3>
+                    <div id="totalSpent" class="empty-state">
+                        <div class="icon">💝</div>
+                        <p>No gifts purchased yet</p>
+                    </div>
+                    <div id="purchasedList"></div>
+                </div>
+            </div>
+
+            <!-- Wrapped Moments Tab -->
+            <div id="momentsTab" class="dashboard-tab" style="display: none;">
+                <div class="card glass">
+                    <h3>Wrapped Moments ✨</h3>
+                    <div id="momentsList" class="empty-state">
+                        <div class="icon">📸</div>
+                        <h4>Gifts you share will become memories here ✨</h4>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Add Dream Modal -->
+    <div id="addDreamModal" class="modal">
+        <div class="modal-content glass">
+            <span class="close-modal" onclick="closeModal('addDreamModal')">&times;</span>
+            <h3 style="font-family: 'Playfair Display', serif; color: #8B5A8C; margin-bottom: 20px;">Add a Dream</h3>
+            <form onsubmit="addDream(event)">
+                <div class="input-group">
+                    <label>Product Name</label>
+                    <input type="text" id="dreamName" required>
+                </div>
+                <div class="input-group">
+                    <label>Link</label>
+                    <input type="url" id="dreamLink" placeholder="https://...">
+                </div>
+                <div class="input-group">
+                    <label>Price</label>
+                    <input type="text" id="dreamPrice" placeholder="₹1,999">
+                </div>
+                <div class="input-group">
+                    <label>Image URL</label>
+                    <input type="url" id="dreamImage" placeholder="https://...">
+                </div>
+                <div class="input-group">
+                    <label>Category</label>
+                    <select id="dreamCategory">
+                        <option>Cozy Nights</option>
+                        <option>Adventure Together</option>
+                        <option>Grow Together</option>
+                        <option>Just Because</option>
+                        <option>Future Us</option>
+                    </select>
+                </div>
+                <div class="input-group">
+                    <label>Why this matters to me</label>
+                    <textarea id="dreamNote" rows="3" placeholder="Share why you'd love this..."></textarea>
+                </div>
+                <div class="toggle">
+                    <button type="button" class="active" onclick="setPrivacy('visible')">Visible to Partner</button>
+                    <button type="button" onclick="setPrivacy('surprise')">Keep it a Surprise</button>
+                </div>
+                <input type="hidden" id="dreamPrivacy" value="visible">
+                <button type="submit" class="btn" style="width: 100%;">Add to Dream Board</button>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        let dreams = JSON.parse(localStorage.getItem('dreams') || '[]');
+        let currentFilter = 'all';
+        let currentPrivacy = 'visible';
+        
+        function showSection(section) {
+            document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+            document.getElementById(section).classList.add('active');
+        }
+        
+        function login(e) {
+            e.preventDefault();
+            const secretName = document.getElementById('secretName').value;
+            localStorage.setItem('loggedIn', 'true');
+            localStorage.setItem('secretName', secretName);
+            document.getElementById('navTagline').textContent = `For ${secretName} ❤✨`;
+            showSection('dashboard');
+            renderDreams();
+        }
+        
+        function createAccount() {
+            login(event);
+        }
+        
+        function logout() {
+            localStorage.removeItem('loggedIn');
+            showSection('front');
+        }
+        
+        function showDashboardTab(tab) {
+            document.querySelectorAll('.dashboard-tab').forEach(t => t.style.display = 'none');
+            document.querySelectorAll('.nav-link').forEach(l => l.classList.remove('active'));
+            event.target.classList.add('active');
+            document.getElementById(tab + 'Tab').style.display = 'block';
+            if (tab === 'purchased') renderPurchased();
+            if (tab === 'moments') renderMoments();
+        }
+        
+        function openAddDreamModal() {
+            document.getElementById('addDreamModal').classList.add('active');
+        }
+        
+        function closeModal(id) {
+            document.getElementById(id).classList.remove('active');
+        }
+        
+        function setPrivacy(type) {
+            currentPrivacy = type;
+            document.getElementById('dreamPrivacy').value = type;
+            event.target.parentElement.querySelectorAll('button').forEach(b => b.classList.remove('active'));
+            event.target.classList.add('active');
+        }
+        
+        function addDream(e) {
+            e.preventDefault();
+            const dream = {
+                id: Date.now(),
+                name: document.getElementById('dreamName').value,
+                link: document.getElementById('dreamLink').value,
+                price: document.getElementById('dreamPrice').value,
+                image: document.getElementById('dreamImage').value,
+                category: document.getElementById('dreamCategory').value,
+                note: document.getElementById('dreamNote').value,
+                privacy: document.getElementById('dreamPrivacy').value,
+                addedBy: 'You',
+                purchased: false,
+                dateAdded: new Date().toISOString()
+            };
+            dreams.push(dream);
+            localStorage.setItem('dreams', JSON.stringify(dreams));
+            closeModal('addDreamModal');
+            e.target.reset();
+            renderDreams();
+        }
+        
+        function filterDreams(filter) {
+            currentFilter = filter;
+            document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+            event.target.classList.add('active');
+            renderDreams();
+        }
+        
+        function renderDreams() {
+            const list = document.getElementById('dreamsList');
+            let filtered = dreams.filter(d => !d.purchased);
+            if (currentFilter === 'mine') filtered = filtered.filter(d => d.addedBy === 'You');
+            if (currentFilter === 'theirs') filtered = filtered.filter(d => d.addedBy === 'Partner');
+            
+            if (filtered.length === 0) {
+                list.innerHTML = '<div class="empty-state"><div class="icon">✨</div><h4>Your dream board is waiting ❤</h4><p>Add your first gift to begin</p></div>';
+                return;
+            }
+            
+            list.innerHTML = filtered.map(d => `
+                <div class="dream-card" onclick="viewDream(${d.id})">
+                    <div class="dream-header">
+                        <div class="dream-title">${d.name}</div>
+                        <span class="badge ${d.addedBy === 'You' ? 'you' : 'partner'}">Added by: ${d.addedBy}</span>
+                    </div>
+                    <div class="dream-price">${d.price}</div>
+                    <div class="dream-note">"${d.note}"</div>
+                </div>
+            `).join('');
+        }
+        
+        function markPurchased(id) {
+            const dream = dreams.find(d => d.id === id);
+            if (dream) {
+                dream.purchased = true;
+                dream.purchaseDate = new Date().toISOString();
+                dream.purchasedBy = 'You';
+                localStorage.setItem('dreams', JSON.stringify(dreams));
+                renderDreams();
+                renderPurchased();
+            }
+        }
+        
+        function renderPurchased() {
+            const purchased = dreams.filter(d => d.purchased);
+            const list = document.getElementById('purchasedList');
+            const total = document.getElementById('totalSpent');
+            
+            if (purchased.length === 0) {
+                total.innerHTML = '<div class="icon">💝</div><p>No gifts purchased yet</p>';
+                list.innerHTML = '';
+                return;
+            }
+            
+            const totalAmount = purchased.reduce((sum, d) => {
+                const price = parseFloat(d.price.replace(/[^0-9.]/g, '')) || 0;
+                return sum + price;
+            }, 0);
+            
+            total.innerHTML = `
+                <div style="text-align: center; padding: 20px;">
+                    <h4 style="color: #8B5A8C; font-size: 1.8rem;">₹${totalAmount.toLocaleString()}</h4>
+                    <p style="color: #A076A6;">Total spent on dreams together</p>
+                </div>
+            `;
+            
+            list.innerHTML = purchased.map(d => `
+                <div class="dream-card">
+                    <div class="dream-header">
+                        <div class="dream-title">${d.name}</div>
+                        <span class="badge you">Purchased</span>
+                    </div>
+                    <div class="dream-price">${d.price} • ${new Date(d.purchaseDate).toLocaleDateString()}</div>
+                    <div class="dream-note">"${d.note}"</div>
+                </div>
+            `).join('');
+        }
+        
+        function renderMoments() {
+            const purchased = dreams.filter(d => d.purchased);
+            const list = document.getElementById('momentsList');
+            
+            if (purchased.length === 0) {
+                list.innerHTML = '<div class="empty-state"><div class="icon">📸</div><h4>Gifts you share will become memories here ✨</h4></div>';
+                return;
+            }
+            
+            list.innerHTML = purchased.map(d => `
+                <div class="dream-card">
+                    <div class="dream-title">${d.name}</div>
+                    <div class="dream-price">Gifted on ${new Date(d.purchaseDate).toLocaleDateString()}</div>
+                    <div class="dream-note">"${d.note}"</div>
+                </div>
+            `).join('');
+        }
+        
+        function updateBudget() {
+            const amount = document.getElementById('budgetAmount').value;
+            if (amount) {
+                document.getElementById('budgetBreakdown').innerHTML = `
+                    <div style="text-align: center;">
+                        <p style="color: #8B5A8C; font-weight: 600;">Monthly Budget: ₹${parseInt(amount).toLocaleString()}</p>
+                        <p style="color: #A076A6; font-size: 0.9rem; margin-top: 10px;">Dreams will sort into Can Buy Now vs Save for Later</p>
+                    </div>
+                `;
+            }
+        }
+        
+        function viewDream(id) {
+            const dream = dreams.find(d => d.id === id);
+            if (dream && confirm(`${dream.name}\n\nPrice: ${dream.price}\nNote: ${dream.note}\n\nMark as purchased?`)) {
+                markPurchased(id);
+            }
+        }
+        
+        // Check login on load
+        window.onload = () => {
+            if (localStorage.getItem('loggedIn') === 'true') {
+                const secretName = localStorage.getItem('secretName');
+                document.getElementById('navTagline').textContent = `For ${secretName} ❤✨`;
+                showSection('dashboard');
+                renderDreams();
+            }
+        }
+    </script>
+</body>
+</html>
